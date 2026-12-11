@@ -7,17 +7,17 @@ class Musshic < Formula
   head "https://github.com/utviklerno/musshic.git", branch: "main"
 
   livecheck do
-    url "https://github.com/utviklerno/musshic.git"
+    url :head
     regex(/^v?(\d+(?:\.\d+)+)$/i)
     strategy :git
   end
 
-  depends_on "ffmpeg"
   depends_on "rust" => :build
+  depends_on "ffmpeg"
 
   on_linux do
-    depends_on "alsa-lib"
     depends_on "pkg-config" => :build
+    depends_on "alsa-lib"
   end
 
   def install
@@ -41,6 +41,6 @@ class Musshic < Formula
 
   test do
     assert_match version.to_s, shell_output("#{bin}/musshic --version")
-    assert_predicate bin/"musshic-remote", :exist?
+    assert_path_exists bin/"musshic-remote"
   end
 end
