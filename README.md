@@ -26,6 +26,18 @@ Upgrade with `brew upgrade musshic`.
 `ffmpeg` is installed automatically as a runtime dependency. On Linux, the
 formula also pulls in `alsa-lib`.
 
+## Uninstall
+
+```bash
+brew uninstall musshic          # binaries only
+brew uninstall --zap musshic    # also remove local settings, cache and ~/.musshic
+brew untap utviklerno/musshic   # optional: remove the tap
+```
+
+`--zap` deletes `~/.config/musshic`, `~/.cache/musshic` and `~/.musshic` for
+the current user. Remote SSH hosts keep their own `~/.musshic`; remove it on
+each host with `ssh HOST 'rm -rf ~/.musshic'` if you want it gone.
+
 ## Notes
 
 - **MPRIS / media keys** are Linux-only (they need D-Bus).
