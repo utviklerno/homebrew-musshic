@@ -1,0 +1,39 @@
+# Homebrew tap for musshic
+
+An SSH-native music player for the terminal:
+[utviklerno/musshic](https://github.com/utviklerno/musshic).
+
+## Install
+
+```bash
+brew install utviklerno/musshic/musshic
+```
+
+Or tap first:
+
+```bash
+brew tap utviklerno/musshic
+brew install musshic
+```
+
+Upgrade with `brew upgrade musshic`.
+
+`ffmpeg` is installed automatically as a runtime dependency. On Linux, the
+formula also pulls in `alsa-lib`.
+
+## Notes
+
+- **MPRIS / media keys** are Linux-only (they need D-Bus).
+- **Remote playback (`--remote`)** runs `musshic-remote` on the SSH host. The
+  Homebrew build on macOS produces a macOS helper, so point
+  `MUSSHIC_REMOTE_HELPER` at a Linux-built `musshic-remote` when the server is
+  Linux. See the [macOS notes](https://github.com/utviklerno/musshic#macos-notes).
+- Run `musshic selftest` after installing to check audio and tools.
+
+## Development
+
+```bash
+brew install --build-from-source ./Formula/musshic.rb
+brew test musshic
+brew audit --new-formula --strict musshic
+```
