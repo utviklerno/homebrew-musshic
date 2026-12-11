@@ -5,7 +5,11 @@ An SSH-native music player for the terminal:
 
 ## Install
 
+Homebrew 7 and later require trusting a third-party tap before its formulae are
+loaded:
+
 ```bash
+brew trust utviklerno/musshic
 brew install utviklerno/musshic/musshic
 ```
 
@@ -13,6 +17,7 @@ Or tap first:
 
 ```bash
 brew tap utviklerno/musshic
+brew trust utviklerno/musshic
 brew install musshic
 ```
 
